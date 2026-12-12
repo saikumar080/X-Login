@@ -9,6 +9,8 @@ function App() {
   const[isSuccess, setIsSuccess] =useState(false);
   const handleLogin=(e)=>{
     e.preventDefault();
+      if(!username || !password) return;
+
       if(username === "user" && password==="password"){
         setMessage("Welcome, user");
         setIsSuccess(true);
@@ -21,24 +23,38 @@ function App() {
     <div className="container">
       <form className='login-form' onSubmit={handleLogin}>
         <h1>XLogin</h1>
-        <input
-          type={"text"}
-          placeholder={"Username"}
-          value={username}
-          onChange={(e)=> setUsername(e.target.value)}
-          required
-         />
-         <input
-          type={"password"}
-          placeholder={"Password"}
-          value={password}
-          onChange={(e)=> setPassword(e.target.value)}
-          required
+        <div className='form-group'>
+          <label htmlFor='username'>Username</label>
+           <input
+            id="username" 
+            type='text'
+            value={username}
+            placeholder='Enter username'
+            onChange={(e)=>{
+              setUsername(e.target.value); 
+              setMessage("");
+              }}
+              required 
+            />
+        </div>
+        <div className='form-group'>
+          <label htmlFor='password'>Password</label>
+          <input
+            id="password"
+            type='password'
+            value={password}
+            placeholder='Enter password'
+            onChange={(e)=>{
+              setPassword(e.target.value);
+              setMessage("");
+            }}
+            required
           />
-          <button type={"submit"}>Login</button>
-          {message &&(
-            <p className={isSuccess ? "success" : "error"}>{message}</p>
-          )}
+        </div>
+        <button type='submit'>Login</button>
+        {message && (
+          <p  className={isSuccess ? 'success' : 'error'}>{message}</p>
+        )}
       </form>
     </div>
   )
